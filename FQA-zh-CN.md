@@ -1,0 +1,96 @@
+- Q:为什么我在pm2的看到的日志输出，要我输入令牌，我却输入了没反应？
+- A：其实你并没有输入了令牌。你在pm2看到的日志输出都是只能看，不能够输命令去操作的。相当于 `tail -f file.log` 这样的效果。要如何解决呢？其实也不能够说是100%解决，只能够说，很大概率去解决。ASF是默认会记住你的密码的，相当于记住你的电脑，先常规启动，输入令牌，过了验证，正常挂卡，然后就关掉这个进程。然后进去脚本选PM2添加&&启动就可以了。
+
+---
+- Q1:你的脚本是安装的大概流程是咋样的？
+- A1：大概流程就是，装.NET Core SDK 2.0 再拉取ASF的通用包进行配置。并且安装nvm nodejs pm2 		   		    screen 去控制ASF的运行。
+---
+- Q2:又一个不看官方wiki的傻逼，又装 .NET Core
+- A2：我有看官方的wiki
+
+>Keep in mind that you don't need entire .NET Core SDK or even runtime, since OS-specific package includes them already, you need only .NET Core prerequisites (dependencies). Since it might be hard to extract the info you're looking for, we listed required dependencies also here, but please refer to original .NET Core source as those might get changed in the future.
+
+但是官方的给出来的Linux相关依赖在不同商家的机子上面有不同的结果。
+
+譬如说下面的这个Centos7的段错误。
+```
+[root@VM_27_195_centos asf]# ./ArchiSteamFarm 
+Segmentation fault
+```
+相同的操作，搬瓦工的机子正常，vu的机子不正常，腾讯云的机子不正常。这说明了，商家定制的镜像存在着一定的差异。全部装上.NET Core 并且得运行ASF的通用包才正常。具体的实例，参照铜钱大佬之前发的手动装ASF的帖子。https://steamcn.com/t368099-1-1 后面的90楼以后
+这个段错误
+
+---
+
+- Q3：我想你加入新的功能或者有什么bug，我应该怎么去告诉你？
+
+- A3:
+请提issue  
+如果是提bug的，请附上完整的安装日志记录
+
+---
+
+- Q4: 七牛云源是怎么回事？安全吗？
+- A4：  
+![20180409690478E69E0B304E33689E4B3C1735ED0263F.png](http://p6x4bu3ct.bkt.clouddn.com/20180409690478E69E0B304E33689E4B3C1735ED0263F.png)  
+在这里解释一下，这个七牛云源是我在受不了腾讯云的坑爹拉取之后才写的换源操作。  
+放张图让你们体验下，什么叫做绝望  
+为了这个我提了工单，结果没鸟我。说国外的服务器就是这样的啦。  
+如果你对于这个七牛云的源表示怀疑的话，自己下两边的文件来对比下MD5
+
+---
+
+- Q5: 在安装的过程，要我输入账号密码，这安全吗？需要这密码和账号来干什么？
+- A5:首先声明下，我并不会对你的账号密码进行收集。这个是脚本语言，可以把代码一行行看下来，去审查。如果你说，你看不懂，浪费时间，不值得去看，那是另外一回事了。反正我是不屑于去干这种破事。
+之所以要账号密码，是为了生成BOT的json文件，代替了人工去网页生成。
+![借下铜钱大佬的图来用用](https://blob.steamcn.com/forum/201803/05/004744ujh0h8duifzr706h.png)
+````json
+{
+
+"SteamLogin": "Steam_account_account_second",
+
+"SteamPassword": "Steam_account_password_second",
+
+"Enabled": true
+
+}
+````
+值得一提的是，这个json文件里面的账号密码都是不加密的，密码和账号都是明文存放在文件里面  
+ASF默认是明文，下个版本将会更新为aes加密
+
+---
+
+- Q6：我买的是国内的机子，我还需要去手动安装其他什么服务去让ASF正常连接steam社区吗？
+- A6：不需要的，脚本已经集成了这个功能了。  
+自动放入一个更新steam社区 hosts的脚本以及一个移除hosts日志的脚本,分别是一小时执行一次，一周执行一次。  
+这样子确保steam社区的ip地址的有效性。  
+这个解析的手段是利用了[Cloudflare DNS over HTTPS](https://developers.cloudflare.com/1.1.1.1/dns-over-https/)，保证了不被污染。  
+如果你觉得这个解析有问题的时候，可以去到/tmp目录下，查看steamcommunity-hosts.log
+
+---
+
+- Q7：这个脚本把文件都装到哪里了？
+- A7：  
+这些是所有的单独文件或者单独的文件夹
+1. - /opt/Manage_ArchiSteamFarm/ArchiSteamFarm.sh
+1. - /etc/cron.weekly/Remove_hosts_log_week.sh
+1. - /etc/cron.hourly/Add_cron_update_hosts_steamcommunity.sh
+1. - /usr/bin/jq
+1. - /opt/ArchiSteamFarm  
+以及安装了这些主要的软件包或者npm的模块  
+1. - .Net Core 2.0 SDK
+1. - PM2
+1. - nvm
+1. - node
+
+---
+- Q8:如果我用一键脚本安装好ASF后，自行上传用户配置文件，应该不会有什么问题吧
+- A8:可以的，说白了，走脚本安装就是帮你一次搞定普通挂卡要求的配置。  
+而脚本启动，其实就是把ASF放到PM2里面去管理，运行，停止等等  
+你什么配置文件随意换  
+反正脚本的重装得先移除ASF  
+
+你们这些高级用户随意骚  
+安装的目录  
+`ASF路径  /opt/ArchiSteamFarm`
+`管理的文件路径 /opt/Manage_ArchiSteamFarm`
