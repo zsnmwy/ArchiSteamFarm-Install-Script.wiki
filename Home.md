@@ -10,6 +10,8 @@ This script can help you quickly install ASF on VPS .
 
 Configure ASF become easy and fast.  
 
+---
+
 现在V1版本已经可用了，但只是支持常规的挂卡的安装和挂卡  
 
 下一个版本将打算实现
@@ -22,7 +24,7 @@ Next version:
 - [IPC](https://github.com/JustArchi/ArchiSteamFarm/wiki/IPC)
 - support for Raspberry Pi 3
 
-
+---
 
 我尝试使用两种语言去写这个wiki，中文/英语。英语版本肯定是慢过中文版本的了。英语非母语。如果有什么语法错误。请帮我去纠正。谢谢  
 
