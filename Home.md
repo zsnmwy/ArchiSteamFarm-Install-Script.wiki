@@ -18,7 +18,7 @@ Configure ASF become easy and fast.
 - [IPC](https://github.com/JustArchi/ArchiSteamFarm/wiki/IPC)
 - 支持树莓派3
 
-Now V1 is available,but only support the general installation and to farm steam cards.  
+Now V1 is available,but only support the general installation and farm steam cards.  
 
 Next version:
 - [IPC](https://github.com/JustArchi/ArchiSteamFarm/wiki/IPC)
