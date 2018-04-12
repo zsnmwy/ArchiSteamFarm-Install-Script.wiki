@@ -1,12 +1,17 @@
+- Q：我是普通用户用`sudo su`临时获取权限装的，但是我明明用PM2把ASF挂在后台进行挂卡了，怎么状态栏没有显示PM2挂卡？
+- A：这个是因为PM2的用户问题，请在执行脚本前，获取临时权限，再执行。
+
+---
+
 - Q:为什么我在pm2的看到的日志输出，要我输入令牌，我却输入了没反应？
 - A：其实你并没有输入了令牌。你在pm2看到的日志输出都是只能看，不能够输命令去操作的。相当于 `tail -f file.log` 这样的效果。要如何解决呢？其实也不能够说是100%解决，只能够说，很大概率去解决。ASF是默认会记住你的密码的，相当于记住你的电脑，先常规启动，输入令牌，过了验证，正常挂卡，然后就关掉这个进程。然后进去脚本选PM2添加&&启动就可以了。
 
 ---
-- Q1:你的脚本是安装的大概流程是咋样的？
-- A1：大概流程就是，装.NET Core SDK 2.0 再拉取ASF的通用包进行配置。并且安装nvm nodejs pm2 		   		    screen 去控制ASF的运行。
+- Q:你的脚本是安装的大概流程是咋样的？
+- A：大概流程就是，装.NET Core SDK 2.0 再拉取ASF的通用包进行配置。并且安装nvm nodejs pm2 		   		    screen 去控制ASF的运行。
 ---
-- Q2:又一个不看官方wiki的傻逼，又装 .NET Core
-- A2：我有看官方的wiki
+- Q:又一个不看官方wiki的傻逼，又装 .NET Core
+- A：我有看官方的wiki
 
 >Keep in mind that you don't need entire .NET Core SDK or even runtime, since OS-specific package includes them already, you need only .NET Core prerequisites (dependencies). Since it might be hard to extract the info you're looking for, we listed required dependencies also here, but please refer to original .NET Core source as those might get changed in the future.
 
@@ -22,16 +27,16 @@ Segmentation fault
 
 ---
 
-- Q3：我想你加入新的功能或者有什么bug，我应该怎么去告诉你？
+- Q：我想你加入新的功能或者有什么bug，我应该怎么去告诉你？
 
-- A3:
+- A:
 请提issue  
 如果是提bug的，请附上完整的安装日志记录
 
 ---
 
-- Q4: 七牛云源是怎么回事？安全吗？
-- A4：  
+- Q: 七牛云源是怎么回事？安全吗？
+- A：  
 ![20180409690478E69E0B304E33689E4B3C1735ED0263F.png](http://p6x4bu3ct.bkt.clouddn.com/20180409690478E69E0B304E33689E4B3C1735ED0263F.png)  
 在这里解释一下，这个七牛云源是我在受不了腾讯云的坑爹拉取之后才写的换源操作。  
 放张图让你们体验下，什么叫做绝望  
@@ -40,8 +45,8 @@ Segmentation fault
 
 ---
 
-- Q5: 在安装的过程，要我输入账号密码，这安全吗？需要这密码和账号来干什么？
-- A5:首先声明下，我并不会对你的账号密码进行收集。这个是脚本语言，可以把代码一行行看下来，去审查。如果你说，你看不懂，浪费时间，不值得去看，那是另外一回事了。反正我是不屑于去干这种破事。
+- Q: 在安装的过程，要我输入账号密码，这安全吗？需要这密码和账号来干什么？
+- A:首先声明下，我并不会对你的账号密码进行收集。这个是脚本语言，可以把代码一行行看下来，去审查。如果你说，你看不懂，浪费时间，不值得去看，那是另外一回事了。反正我是不屑于去干这种破事。
 之所以要账号密码，是为了生成BOT的json文件，代替了人工去网页生成。
 ![借下铜钱大佬的图来用用](https://blob.steamcn.com/forum/201803/05/004744ujh0h8duifzr706h.png)
 ````json
@@ -60,8 +65,8 @@ ASF默认是明文，下个版本将会更新为aes加密
 
 ---
 
-- Q6：我买的是国内的机子，我还需要去手动安装其他什么服务去让ASF正常连接steam社区吗？
-- A6：不需要的，脚本已经集成了这个功能了。  
+- Q：我买的是国内的机子，我还需要去手动安装其他什么服务去让ASF正常连接steam社区吗？
+- A：不需要的，脚本已经集成了这个功能了。  
 自动放入一个更新steam社区 hosts的脚本以及一个移除hosts日志的脚本,分别是一小时执行一次，一周执行一次。  
 这样子确保steam社区的ip地址的有效性。  
 这个解析的手段是利用了[Cloudflare DNS over HTTPS](https://developers.cloudflare.com/1.1.1.1/dns-over-https/)，保证了不被污染。  
@@ -69,8 +74,8 @@ ASF默认是明文，下个版本将会更新为aes加密
 
 ---
 
-- Q7：这个脚本把文件都装到哪里了？
-- A7：  
+- Q：这个脚本把文件都装到哪里了？
+- A：  
 这些是所有的单独文件或者单独的文件夹
 1. - /opt/Manage_ArchiSteamFarm/ArchiSteamFarm.sh
 1. - /etc/cron.weekly/Remove_hosts_log_week.sh
@@ -84,8 +89,8 @@ ASF默认是明文，下个版本将会更新为aes加密
 1. - node
 
 ---
-- Q8:如果我用一键脚本安装好ASF后，自行上传用户配置文件，应该不会有什么问题吧
-- A8:可以的，说白了，走脚本安装就是帮你一次搞定普通挂卡要求的配置。  
+- Q:如果我用一键脚本安装好ASF后，自行上传用户配置文件，应该不会有什么问题吧
+- A:可以的，说白了，走脚本安装就是帮你一次搞定普通挂卡要求的配置。  
 而脚本启动，其实就是把ASF放到PM2里面去管理，运行，停止等等  
 你什么配置文件随意换  
 反正脚本的重装得先移除ASF  
