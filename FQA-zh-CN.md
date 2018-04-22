@@ -1,3 +1,101 @@
+- Q: V1.5中，软件/包都装到那里了？
+- A:
+```
+nvm
+
+pm2
+
+node
+
+/root/.nvm/versions/node/v8.11.1/bin/
+├── node
+├── npm -> ../lib/node_modules/npm/bin/npm-cli.js
+├── npx -> ../lib/node_modules/npm/bin/npx-cli.js
+├── pm2 -> ../lib/node_modules/pm2/bin/pm2
+├── pm2-dev -> ../lib/node_modules/pm2/bin/pm2-dev
+├── pm2-docker -> ../lib/node_modules/pm2/bin/pm2-docker
+└── pm2-runtime -> ../lib/node_modules/pm2/bin/pm2-runtime
+```
+
+
+```
+PI Install
+
+ArchiSteamFarm
+
+dotnet
+
+Manage_ArchiSteamFarm
+
+/opt
+├── ArchiSteamFarm
+│   ├── af
+│   │   └── Humanizer.resources.dll
+│   ├── config
+│   │   ├── 33.json
+│   │   ├── ASF.json
+│   │   ├── example.json
+│   │   └── minimal.json
+│   ├── ConfigGenerator.html
+│   ├── cs
+│   ├── .
+│   ├── .
+│   ├── .
+│   ├── .
+│   └── zh-TW
+│       └── ArchiSteamFarm.resources.dll
+├── dotnet
+│   ├── dotnet
+│   ├── .
+│   ├── .
+│   ├── .
+│   ├── .
+│   └── ThirdPartyNotices.txt
+├── Manage_ArchiSteamFarm
+│   ├── ArchiSteamFarm.sh
+│   └── ASF-server.sh
+```
+
+```
+General  Install
+
+ArchiSteamFarm
+
+Manage_ArchiSteamFarm
+
+/opt/
+├── ArchiSteamFarm
+│   ├── af
+│   │   └── Humanizer.resources.dll
+│   ├── ar
+│   │   └── Humanizer.resources.dll
+│   ├── ArchiSteamFarm.cmd
+│   ├── ArchiSteamFarm.deps.json
+│   ├── ArchiSteamFarm.dll
+│   ├── ArchiSteamFarm.ico
+│   ├── .
+│   ├── .
+│   ├── .
+│   ├── .
+│       └── ArchiSteamFarm.resources.dll
+└── Manage_ArchiSteamFarm
+    ├── ArchiSteamFarm.sh
+    └── ASF-server.sh
+```
+```
+Add_cron_update_hosts_steamcommunity.sh
+
+Remove_hosts_log_week.sh
+
+/etc/cron.hourly/
+└── Add_cron_update_hosts_steamcommunity.sh
+
+/etc/cron.weekly/
+└── Remove_hosts_log_week.sh
+```
+
+---
+
 - Q：我是普通用户用`sudo su`临时获取权限装的，但是我明明用PM2把ASF挂在后台进行挂卡了，怎么状态栏没有显示PM2挂卡？
 - A：这个是因为PM2的用户问题，请在执行脚本前，获取临时权限，再执行。
 
