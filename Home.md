@@ -12,17 +12,25 @@ Configure ASF become easy and fast.
 
 ---
 
-现在V1版本已经可用了，但只是支持常规的挂卡的安装和挂卡  
+~~现在V1版本已经可用了，但只是支持常规的挂卡的安装和挂卡~~  
 
-下一个版本将打算实现
-- [IPC](https://github.com/JustArchi/ArchiSteamFarm/wiki/IPC)
-- 支持树莓派3
+~~下一个版本将打算实现~~
 
-Now V1 is available,but only support the general installation and farm steam cards.  
+~~- [IPC](https://github.com/JustArchi/ArchiSteamFarm/wiki/IPC)~~
 
-Next version:
-- [IPC](https://github.com/JustArchi/ArchiSteamFarm/wiki/IPC)
-- support for Raspberry Pi 3
+~~- 支持树莓派3~~
+
+~~Now V1 is available,but only support the general installation and farm steam cards.~~  
+
+~~Next version:~~
+
+~~- [IPC](https://github.com/JustArchi/ArchiSteamFarm/wiki/IPC)~~
+
+~~- support for Raspberry Pi 3~~
+
+V1.5已经支持设置IPC以及适配树莓派2/3(Raspbian）
+
+V1.5 is support configurate IPC and support for Raspberry Pi 2/3.
 
 ---
 
