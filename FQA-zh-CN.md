@@ -2,7 +2,7 @@
 ```shell
 2018-05-20 04:33:08|dotnet-20027|WARN||UrlPost() 在 5 次尝试后请求失败！
 2018-05-20 04:33:08|dotnet-20027|DEBUG||UrlPost() 请求失败︰ https://stea                                                         
-mcommunity.com/gid/103582791440160998
+mcommunity.com/gid/xxxxxxxxxx
 2018-05-20 04:33:08|dotnet-20027|WARN||UrlGetToString() 在 5 次尝试后请求                                                         
 失败！
 2018-05-20 04:33:08|dotnet-20027|DEBUG||UrlGetToString() 请求失败︰ https                                                         
