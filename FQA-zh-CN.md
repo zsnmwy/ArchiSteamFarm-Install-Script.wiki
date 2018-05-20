@@ -185,16 +185,18 @@ Segmentation fault
 ````json
 {
 
-"SteamLogin": "Steam_account_account_second",
+  "PasswordFormat": 1,
 
-"SteamPassword": "Steam_account_password_second",
+  "SteamLogin": "Steam_account_account_second",
 
-"Enabled": true
+  "SteamPassword": "",
 
+  "Enabled": true
 }
 ````
-值得一提的是，这个json文件里面的账号密码都是不加密的，密码和账号都是明文存放在文件里面  
-ASF默认是明文，下个版本将会更新为aes加密
+~值得一提的是，这个json文件里面的账号密码都是不加密的，密码和账号都是明文存放在文件里面~  
+~ASF默认是明文，下个版本将会更新为aes加密~  
+v1.5已经是AES加密了
 
 ---
 
