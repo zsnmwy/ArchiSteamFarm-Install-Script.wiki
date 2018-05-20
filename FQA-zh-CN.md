@@ -26,12 +26,12 @@ mcommunity.com/gid/xxxxxxxxxx
 
   如果你是国内的，就得手动纠正下steam的社区的IP了  
   先进去看看`/etc/hosts`里面的社区ip正不正常，看看他的位置符不符合Linux的hosts的规则  
-  如果是这种`IPAddress steamcommunity.com`
+  如果是这种`IPAddress steamcommunity.com`或者压根就没有这个
   就需要你手动解析了  
   输入下面的网址得到steam社区的真实ip，这个是基于cloudflare的DNS over HTTPS  
   `https://cloudflare-dns.com/dns-query?ct=application/dns-json&name=steamcommunity.com&type=A`  
   把返回的json里面的data的IP丢到`/etc/hosts`即可  
-  即`返回IP地址 steamcommunity.com`
+  即`data的IP steamcommunity.com`
 
 - Q: V1.5中，软件/包都装到那里了？
 - A:
