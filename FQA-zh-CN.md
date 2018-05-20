@@ -1,3 +1,38 @@
+- Q: 请求steam社区失败
+```shell
+2018-05-20 04:33:08|dotnet-20027|WARN||UrlPost() 在 5 次尝试后请求失败！
+2018-05-20 04:33:08|dotnet-20027|DEBUG||UrlPost() 请求失败︰ https://stea                                                         
+mcommunity.com/gid/103582791440160998
+2018-05-20 04:33:08|dotnet-20027|WARN||UrlGetToString() 在 5 次尝试后请求                                                         
+失败！
+2018-05-20 04:33:08|dotnet-20027|DEBUG||UrlGetToString() 请求失败︰ https                                                         
+://steamcommunity.com/my/badges?l=english&p=1
+2018-05-20 04:33:08|dotnet-20027|WARN||IsAnythingToFarm() 无法获取徽章信                                                         
+息，将稍后再试 ！
+```
+
+- A:  
+
+  这是因为脚本内的解析steam社区的部分脚本不正常。  
+
+  ==================
+
+  如果你是国外的用户，请移除`/etc/hosts`内steam社区的ip  
+  并且把写两个文件都删了  
+`rm /etc/cron.weekly/Remove_hosts_log_week.sh`  
+`rm /etc/cron.hourly/Add_cron_update_hosts_steamcommunity.sh`
+
+  ==================
+
+  如果你是国内的，就得手动纠正下steam的社区的IP了  
+  先进去看看`/etc/hosts`里面的社区ip正不正常，看看他的位置符不符合Linux的hosts的规则  
+  如果是这种`IPAddress steamcommunity.com`
+  就需要你手动解析了  
+  输入下面的网址得到steam社区的真实ip，这个是基于cloudflare的DNS over HTTPS  
+  `https://cloudflare-dns.com/dns-query?ct=application/dns-json&name=steamcommunity.com&type=A`  
+  把返回的json里面的data的IP丢到`/etc/hosts`即可  
+  即`返回IP地址 steamcommunity.com`
+
 - Q: V1.5中，软件/包都装到那里了？
 - A:
 ```
