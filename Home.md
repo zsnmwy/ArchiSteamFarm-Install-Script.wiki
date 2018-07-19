@@ -10,6 +10,7 @@ This script can help you quickly install ASF on VPS .
 
 Configure ASF become easy and fast.  
 
+[WIKI  V2.0](https://github.com/zsnmwy/ArchiSteamFarm-Install-Script/wiki/v2.0-%E6%8C%87%E5%8D%97)
 
 ---
 
